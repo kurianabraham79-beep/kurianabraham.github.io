@@ -1,5 +1,6 @@
-# Builds the Next.js site as static files and publishes it with GitHub Pages.
-# One-time setup: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# Builds the Vite site (type-check + client build + static prerender) and
+# publishes dist/ with GitHub Pages. The custom domain (kurianabraham.site)
+# is configured in the repository's Pages settings; public/CNAME mirrors it.
 name: Deploy to GitHub Pages
 
 on:
@@ -26,13 +27,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
-        env:
-          NEXT_TELEMETRY_DISABLED: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: dist
 
   deploy:
     needs: build

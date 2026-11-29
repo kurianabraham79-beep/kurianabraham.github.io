@@ -1,0 +1,119 @@
+.about {
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.about__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 1rem + 5vw, 8rem);
+  align-items: center;
+}
+.about__figure {
+  position: sticky;
+  top: calc(var(--nav-h) + 4rem);
+}
+.about__figure svg {
+  width: 100%;
+  max-width: 560px;
+  overflow: visible;
+}
+.about__frame {
+  fill: none;
+  stroke: var(--border);
+  stroke-dasharray: 2 8;
+}
+.about__figure circle:not(.about__frame) {
+  fill: rgba(156, 168, 179, 0.7);
+}
+.about__figure circle.is-hot {
+  fill: var(--amber);
+}
+.about__line {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.25;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  opacity: 0.8;
+}
+.about__tip {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.5;
+  transition: opacity 0.4s;
+}
+.about__phases {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+.about__phases li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  transition: color 0.4s;
+}
+.about__phases li.is-active {
+  color: var(--text);
+}
+.about__phases li.is-active .mono {
+  color: var(--amber);
+}
+
+.about__copy h2 {
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.75rem);
+  margin: 1.5rem 0 2.5rem;
+  max-width: 18ch;
+}
+.about__p {
+  color: var(--text-2);
+  font-size: 1.0625rem;
+  max-width: 58ch;
+  margin-bottom: 1.25rem;
+}
+.about__principles {
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.75rem;
+}
+.about__principles dt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.about__principles dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 1023px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+  .about__figure {
+    position: relative;
+    top: 0;
+    max-width: 480px;
+  }
+}
+@media (max-width: 767px) {
+  .about__principles {
+    grid-template-columns: 1fr;
+  }
+  .about__phases {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
